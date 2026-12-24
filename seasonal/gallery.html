@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party Games — Seasonal assets</title>
+<link rel="stylesheet" href="accents.css">
+<style>
+:root { color-scheme:dark; background:#141510; color:#f3f2e9; font:16px/1.5 'Segoe UI',system-ui,sans-serif; }
+* { box-sizing:border-box; } body { margin:0; } main { max-width:1100px; margin:auto; padding:40px clamp(16px,5vw,56px); }
+h1,h2,p { margin:0; } h1 { font-size:clamp(2rem,7vw,4rem); line-height:1; letter-spacing:-.05em; }
+h2 { font-size:1rem; font-weight:650; } header p { margin-block:12px 24px; color:#b3b6a5; }
+.assets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+article { border:1px solid #444637; border-radius:8px; overflow:hidden; background:#1b1d17; }
+.swatch[data-seasonal-theme] { height:66px; background-size:100% 100%; }
+article > div:last-child { padding:9px 12px 11px; } article p { color:#b3b6a5; font-size:.84rem; }
+@media (max-width:760px) { .assets { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .swatch[data-seasonal-theme] { height:50px; } }
+</style>
+</head>
+<body><main>
+<header><h1>Seasonal assets</h1><p>Every template accent at a glance. These are enlarged samples of the waiting-screen strips, not full-screen skins.</p></header>
+<div class="assets" aria-label="Seasonal accent assets">
+  <article><div class="swatch" data-seasonal-theme="new-year"></div><div><h2>New Year</h2><p>Midnight &amp; champagne</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="lunar-new-year"></div><div><h2>Lunar New Year</h2><p>Vermilion &amp; gold foil</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="valentines"></div><div><h2>Valentine’s Day</h2><p>Berry &amp; rose paper</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="ramadan"></div><div><h2>Ramadan</h2><p>Quiet indigo dusk</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="eid-al-fitr"></div><div><h2>Eid al-Fitr</h2><p>Jade &amp; warm gold</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="st-patricks"></div><div><h2>St. Patrick’s Day</h2><p>Shamrock greens</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="april-fools"></div><div><h2>April Fools’ Day</h2><p>Carnival stripes</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="easter"></div><div><h2>Western Easter</h2><p>Lilac, yellow &amp; mint</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="may-day"></div><div><h2>May Day / Labour Day</h2><p>Brick &amp; gold print</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="mothers-day"></div><div><h2>Mother’s Day</h2><p>Muted mauve &amp; blush</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="midsummer"></div><div><h2>Midsummer</h2><p>Meadow greens &amp; sun yellow</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="hungary-august-20"></div><div><h2>Hungary’s August 20</h2><p>Red, white &amp; green ribbon</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="back-to-school"></div><div><h2>Back to school</h2><p>Ruled exercise paper</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="oktoberfest"></div><div><h2>Oktoberfest</h2><p>Bavarian blues &amp; white</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="halloween"></div><div><h2>Halloween</h2><p>Orange &amp; purple stripes</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="thanksgiving"></div><div><h2>Thanksgiving</h2><p>Harvest ochre &amp; rust</p></div></article>
+  <article><div class="swatch" data-seasonal-theme="christmas"></div><div><h2>Christmas</h2><p>Evergreen &amp; cranberry ribbon</p></div></article>
+</div>
+</main></body>
+</html>

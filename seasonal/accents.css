@@ -1,0 +1,58 @@
+/* Apply to a waiting card, not to the game board. The gallery enlarges this same asset. */
+[data-seasonal-theme] {
+  background-image: var(--season-strip, none);
+  background-size: 100% 5px;
+  background-repeat: no-repeat;
+  background-position: top;
+}
+[data-seasonal-theme="hungary-august-20"] {
+  --season-strip: linear-gradient(90deg, #dd3454 33%, #fff 33% 66%, #228652 66%);
+}
+[data-seasonal-theme="easter"] {
+  --season-strip: repeating-linear-gradient(115deg, #dba6ec 0 18px, #f8d582 18px 36px, #8ce2b8 36px 54px);
+}
+[data-seasonal-theme="halloween"] {
+  --season-strip: repeating-linear-gradient(115deg, #f69a47 0 18px, #8758bf 18px 36px);
+}
+[data-seasonal-theme="christmas"] {
+  --season-strip: repeating-linear-gradient(135deg, #194e40 0 24px, #216453 24px 48px, #e6baa0 48px 52px, #a53242 52px 63px, #e6baa0 63px 67px);
+}
+[data-seasonal-theme="new-year"] {
+  --season-strip: repeating-linear-gradient(120deg, #192541 0 29px, #e8c974 29px 33px, #35436a 33px 52px, #f8eab9 52px 54px);
+}
+[data-seasonal-theme="midsummer"] {
+  --season-strip: repeating-linear-gradient(105deg, #f2da68 0 16px, #bfd983 16px 31px, #4e8d70 31px 48px, #eee6ca 48px 55px);
+}
+[data-seasonal-theme="lunar-new-year"] {
+  --season-strip: repeating-linear-gradient(90deg, #8d142c 0 12px, #c82b36 12px 30px, #f3cb70 30px 35px, #d84533 35px 52px);
+}
+[data-seasonal-theme="valentines"] {
+  --season-strip: repeating-linear-gradient(135deg, #812b54 0 14px, #de719d 14px 28px, #f7c4c6 28px 42px, #fff0e6 42px 45px);
+}
+[data-seasonal-theme="st-patricks"] {
+  --season-strip: repeating-linear-gradient(65deg, #155048 0 24px, #318f62 24px 43px, #b4d673 43px 48px);
+}
+[data-seasonal-theme="ramadan"] {
+  --season-strip: linear-gradient(90deg, #162342, #25405b 50%, #162342);
+}
+[data-seasonal-theme="eid-al-fitr"] {
+  --season-strip: repeating-linear-gradient(115deg, #08767c 0 18px, #58b4a1 18px 36px, #f5dc8a 36px 43px, #fff0bf 43px 45px);
+}
+[data-seasonal-theme="april-fools"] {
+  --season-strip: repeating-linear-gradient(135deg, #f5e56c 0 12px, #8745aa 12px 22px, #80e3da 22px 33px, #282047 33px 38px);
+}
+[data-seasonal-theme="mothers-day"] {
+  --season-strip: repeating-linear-gradient(100deg, #e2b0b8 0 25px, #f7ded4 25px 48px, #a75f84 48px 56px, #e9c2ce 56px 66px);
+}
+[data-seasonal-theme="may-day"] {
+  --season-strip: repeating-linear-gradient(90deg, #b94234 0 28px, #f4a864 28px 41px, #f8e9ae 41px 45px);
+}
+[data-seasonal-theme="back-to-school"] {
+  --season-strip: repeating-linear-gradient(90deg, #efdfb7 0 22px, #416da2 22px 24px, #efdfb7 24px 43px, #bd5b60 43px 45px);
+}
+[data-seasonal-theme="oktoberfest"] {
+  --season-strip: repeating-linear-gradient(125deg, #f4f8ff 0 14px, #2563a8 14px 28px, #8cc4ee 28px 42px);
+}
+[data-seasonal-theme="thanksgiving"] {
+  --season-strip: repeating-linear-gradient(115deg, #613923 0 23px, #9f5837 23px 42px, #d79a4c 42px 58px, #ead7a4 58px 62px);
+}

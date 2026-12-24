@@ -1,0 +1,53 @@
+{
+  "name": "budapest-falls",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.16.0"
+  },
+  "scripts": {
+    "creds": "node scripts/check-creds.mjs",
+    "nfr": "node scripts/render-nfr.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "npm run typecheck && npm run test:engine && npm run test:worker && npm run build && node scripts/render-nfr.mjs --check && npm test && node scripts/third-party.mjs --check && node scripts/secret-scan.mjs && npm run test:e2e",
+    "test:engine": "vitest run --coverage",
+    "test:worker": "vitest run --config vitest.workers.config.ts",
+    "test:e2e": "playwright test",
+    "game-local": "node scripts/game-local.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@cloudflare/vite-plugin": "1.70.2",
+    "@cloudflare/vitest-plugin": "1.10.2",
+    "@cloudflare/workers-types": "5.20261201.1",
+    "@playwright/test": "1.65.2",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "4.1.12",
+    "playwright-core": "1.65.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vitest": "4.1.12",
+    "wrangler": "4.169.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "jsqr": "1.4.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
+}
