@@ -1,31 +1,27 @@
-# {{GAME_NAME}} design system
+# Budapest Falls design system
 
-<!-- Fill from GAME_RULES.md §6 "Visual mood". Keep the structure; replace the values. -->
-
-One-paragraph description of the mood (e.g. "a stopwatch: tabular digits, fine tick marks, restrained amber"). Prefer system fonts so the game works offline on the LAN.
+A road sign in a dark city: warning yellow, near-black and paper white. Red means zombies, trouble and warnings.
 
 ## Tokens
 
-Define on `:root`. Start from the device's colour preference and persist a local override.
+One dark theme on every device. The fonts are bundled, so the game works offline: Barlow for text, Barlow Condensed bold for headings and numbers.
 
-| Role | Dark | Light |
-| --- | --- | --- |
-| Canvas | `#10121a` | `#f1f0f7` |
-| Surface | `#191c27` | `#ffffff` |
-| Inset | `#12141e` | `#f7f6fc` |
-| Raised | `#242838` | `#e9e8f3` |
-| Border | `#34394c` | `#c7c6d6` |
-| Primary text | `#f3f3fa` | `#1b1d2b` |
-| Secondary text | `#b8bcd0` | `#55596c` |
-| Interactive indigo | `#a9a9ff` | `#4b42bd` |
-| Game accent | TBD | TBD |
-| Connected | `#96e0c0` | `#135f45` |
+| Role | Value |
+| --- | --- |
+| Canvas | `#1a1c19` |
+| Inset, tab bar | `#121411` |
+| Card | `#282b26` |
+| Border | `#565b52` |
+| Text, secondary text | `#ffffff`, `#b4b8ae` |
+| Main action, success, extraction | `#f6c800` |
+| Zombies, trouble | `#c0301e` |
+| Character panel | `#c9cbc2` |
 
-Radii: 10 px controls, 16 px panels, 24 px full sections. Spacing on a 4 px grid.
+Radii: 12 px controls and cards. The zombie colour gets denser with the size of the horde, and big hordes also show their number.
 
 ## Rules
 
-- Indigo only for interactive elements.
+- Yellow for the main action, the chosen option and the way out.
 - At most two font weights per screen; tabular numerals for scores and timers.
 - State (phase, connection, winner, up/down) always has text or an arrow, not colour alone.
 - Touch targets ≥ 44 px; usable at 360 px; TV mode enlarges scores for 3 m reading.
@@ -37,6 +33,6 @@ Radii: 10 px controls, 16 px panels, 24 px full sections. Spacing on a 4 px grid
 - **Home:** premise, limits, create or join.
 - **Lobby:** room code centred; host reveals invite link + QR, adds a TV with a camera button, adds bots, picks the game language, starts.
 - **How to Play:** open on entering the room and keep reachable in the lobby and during play. Show written rules and, when enabled, captioned scenes that animate a worked round. See `NARRATION.md` for the scene plan and audio.
-- **Game:** TBD from the rules.
+- **Game (phone):** title and timer, map, then the choices. Tabs at the bottom: Act, Bag, Group, Ask.
 - **Results:** ranking, tie-breaks explained, export for the host.
 - **TV (`/tv`):** a large QR code that the host scans with the camera button or the phone's camera app, with the code form beside it as a fallback, then the public board.

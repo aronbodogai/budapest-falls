@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { catalog } from './text';
+import { useText } from './text';
 
-const { ui } = catalog;
 /** The camera needs HTTPS or localhost. Elsewhere the phone's own camera app still works. */
 export const hasCamera = () => 'mediaDevices' in navigator;
 
 /** Shows the back camera until it sees the QR code of a waiting TV. */
 export function Camera({ found }: { found: (screen: string) => void }) {
+  const { ui } = useText();
   const video = useRef<HTMLVideoElement>(null);
   const [blocked, setBlocked] = useState(false);
   useEffect(() => {

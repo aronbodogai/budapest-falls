@@ -10,7 +10,7 @@ export class RoomError extends Error {
   constructor(public readonly code: ErrorCode) { super(code); }
 }
 
-const roomKey = (room: string, role: Role) => 'ruckus:' + (role === 'tv' ? 'tv:' : 'seat:') + room;
+const roomKey = (room: string, role: Role) => 'budapest:' + (role === 'tv' ? 'tv:' : 'seat:') + room;
 
 export function loadSession(room: string, role: Role): Session | null {
   const saved = localStorage.getItem(roomKey(room, role));
@@ -24,17 +24,17 @@ export function loadSession(room: string, role: Role): Session | null {
 
 export function saveSession(data: Session) {
   localStorage.setItem(roomKey(data.room, data.role), JSON.stringify({ room: data.room, token: data.token }));
-  if (data.role !== 'tv') localStorage.setItem('ruckus:last', data.room);
+  if (data.role !== 'tv') localStorage.setItem('budapest:last', data.room);
 }
 
 export function clearSession(data: Session) {
   localStorage.removeItem(roomKey(data.room, data.role));
-  if (localStorage.getItem('ruckus:last') === data.room) localStorage.removeItem('ruckus:last');
+  if (localStorage.getItem('budapest:last') === data.room) localStorage.removeItem('budapest:last');
 }
 
 /** The room this device was last in, while it still has a seat there. */
 export function lastRoom(): string | null {
-  const room = localStorage.getItem('ruckus:last');
+  const room = localStorage.getItem('budapest:last');
   return room && loadSession(room, 'player') ? room : null;
 }
 
@@ -55,7 +55,7 @@ export async function admit(path: 'rooms' | 'join' | 'watch' | 'pair', data: obj
   }
 }
 
-const screenKey = 'ruckus:screen';
+const screenKey = 'budapest:screen';
 /** Remembers the TV this phone scanned until the host's room is open, also while they create one. */
 export const keepScreen = (id: string) => sessionStorage.setItem(screenKey, id);
 export const scannedScreen = () => sessionStorage.getItem(screenKey);
@@ -216,7 +216,7 @@ export function useRoomSocket(session: Session) {
       const timer = setTimeout(() => {
         pending.current.delete(action.seq);
         reject(new RoomError('CONNECTION_LOST'));
-      }, 6_000);
+      }, 12_000);
       pending.current.set(action.seq, { action, resolve, reject, timer });
       ws.send(JSON.stringify(action));
     });

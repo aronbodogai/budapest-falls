@@ -17,7 +17,10 @@ export type Score = { id: string; points: number; escape: number; shared: number
 const freeAgain = { pick: null, answer: null, done: false, used: false, asked: 0, vote: false };
 
 function dealGoal(match: Match, player: Player, not?: Goal['type']): Goal {
-  const type = pick(match, (['medicines', 'visit', 'keepsake', 'last'] as const).filter(item => item !== not));
+  const kinds = (['medicines', 'visit', 'keepsake', 'last'] as const).filter(item => item !== not);
+  const taken = (kind: Goal['type']) => match.players.filter(other => other.goal.type === kind).length;
+  // At the start everyone gets a different goal for as long as there are any left.
+  const type = pick(match, not ? kinds : kinds.filter(kind => taken(kind) === Math.min(...kinds.map(taken))));
   const places = (from: number, min: number, max: number) => hexes.map((_, id) => id)
     .filter(id => hexAt(id).busy >= 10 && bridgeAt(id) === undefined && apart(id, from) >= min && apart(id, from) <= max);
   if (type === 'visit') return { type, hex: pick(match, places(player.home, 9, 14)), done: false };

@@ -4,7 +4,23 @@ Choices made where `GAME_RULES.md` was silent, ambiguous or could not be followe
 
 ## Game-specific
 
-<!-- The new-game skill adds a dated section here: one line per NFR override (ID, change, rules section) and per rule interpretation. -->
+### 2026-12-25, first playable version
+
+All of these are the agent's calls and open to change.
+
+- **Name:** "Budapest Falls" is a working name. The draft said "Last Train from Budapest", but people leave by helicopter.
+- **Boarding is easier than drafted (§4.2):** danger 0, 1 and 3 instead of 2, 4 and 6. With the drafted numbers almost no bot escaped. Waiting on board may cost health instead, so leaving early still pays.
+- **Blocked bridges (§4.2):** clearing takes one round and no roll. A crowbar or toolkit lets the group through.
+- **Swaps (§4.2):** only inside a group, always free. The Trade action is gone.
+- **Groups share fuel and crowbars (§4.2):** one is enough for everyone who travels together.
+- **Signal (§4.2):** calls a supply crate, and it is loud.
+- **Events (§4.2):** the 16 event stories are prepared in both languages. The AI writes for your own words, twists and answers only.
+- **Radio operators (§4.2):** dead players' help is free and not rolled.
+- **Pace (§3):** once everyone has chosen, 4 seconds are left to change your mind. The dice screen ends early when everyone taps Continue.
+- **Without an API key** the game understands simple phrases by matching words, draws prepared twists and answers questions with computed facts.
+- **Room limits:** 3 open rooms and 10 new ones an hour for each address, but no limit in local development.
+- **NFR-UX-3:** one dark theme (§6).
+- **Not built yet:** invited people only (Cloudflare Access) and hosting, user reports (NFR-REP), the animated rules video with narration, seasons (§8).
 
 ## Inherited from the template (2026-12-03)
 

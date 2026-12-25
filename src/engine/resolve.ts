@@ -28,7 +28,7 @@ const share = (match: Match, players: Player[], found: readonly ItemId[], facts:
 };
 
 function hurt(match: Match, player: Player, amount: number, facts: Fact[], by: string | null = null) {
-  if (player.status !== 'up') return;
+  if (player.status !== 'up' || !amount) return;
   player.health = Math.max(0, player.health - amount);
   facts.push({ code: 'hurt', who: player.id, count: amount });
   if (player.health) return;
@@ -140,7 +140,7 @@ function walkOn(match: Match, trip: Trip) {
 }
 
 /** The dangers of the road grow with the infection. */
-export const roadDanger = (match: { round: number }) => match.round < 8 ? 1 : 2;
+export const roadDanger = (match: { round: number }) => match.round < 8 ? 0 : 1;
 
 function meet(match: Match, trip: Trip) {
   const walkers = trip.ids.map(id => playerOf(match, id)!);
@@ -163,7 +163,7 @@ function meet(match: Match, trip: Trip) {
   if (own) entry.words = chosen.words;
   if (roll.tier === 'trouble') {
     hurt(match, pick(match, walkers), 1, entry.facts);
-    if (noise(match, entry.hex)) entry.facts.push({ code: 'noise' });
+    entry.facts.push({ code: noise(match, entry.hex) ? 'noise' : 'unheard' });
     if (trip.rest.length) entry.facts.push({ code: 'cut_short' });
     trip.rest = [];
     trip.then = {};
@@ -208,6 +208,7 @@ function search(match: Match, players: Player[], act: Quiet & { type: 'search' }
   const roll = rollDice(match, bonuses(match, players, 'search', danger, false));
   tell(entry, roll, players[0]!.pick?.stories);
   if (roll.tier === 'trouble') {
+    entry.facts.push({ code: 'found_nothing' });
     mauled(match, pick(match, players), danger ? 1 : 0, entry.facts);
   } else {
     const table = act.place < 0 ? 'homes' : hexAt(hex).places[act.place]![1];
@@ -216,7 +217,7 @@ function search(match: Match, players: Player[], act: Quiet & { type: 'search' }
     match.empty[key] = (match.empty[key] ?? 0) + 1;
     if (roll.tier === 'cost' && danger) hurt(match, pick(match, players), 1, entry.facts);
   }
-  if ((roll.tier !== 'success' || players.length > 2) && noise(match, hex)) entry.facts.push({ code: 'noise' });
+  if (roll.tier !== 'success' || players.length > 2) entry.facts.push({ code: noise(match, hex) ? 'noise' : 'unheard' });
 }
 
 function attack(match: Match, attacker: Player, victim: Player, entry: Entry) {
@@ -317,7 +318,7 @@ function perform(match: Match, { players: all, act }: Job) {
         match.drops[hex] = [...match.drops[hex] ?? [], ...crateItems(match, tier === 'success' ? 3 : 2)];
         facts.push({ code: 'crate', hex, all: true });
       }
-      if (tier !== 'success' && noise(match, hex)) facts.push({ code: 'noise' });
+      if (tier !== 'success') facts.push({ code: noise(match, hex) ? 'noise' : 'unheard' });
       return;
     }
     case 'fight': {

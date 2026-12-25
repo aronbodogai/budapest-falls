@@ -1,30 +1,86 @@
 {
   "$comment": "Derived from GAME_RULES.md by the new-game skill. Every value here fills a placeholder in nfr/BASELINE.md. nfrOverrides and nfrAdditions let the game rules overrule the baseline; each needs a reason that cites GAME_RULES.md.",
-  "name": "Untitled Party Game",
-  "slug": "untitled",
-  "domain": "untitled.aroncreates.com",
-  "inspiration": "",
+  "name": "Budapest Falls",
+  "slug": "budapest-falls",
+  "domain": "budapest-falls.aroncreates.com",
+  "inspiration": "Project Zomboid and Infection Free Zone",
   "stage": 1,
-  "players": { "min": 2, "max": 16 },
-  "spectators": { "max": 8 },
-  "tv": { "enabled": true, "max": 4 },
-  "rounds": { "count": 24, "hardCap": 24 },
+  "players": {
+    "min": 2,
+    "max": 8
+  },
+  "spectators": {
+    "max": 8
+  },
+  "tv": {
+    "enabled": true,
+    "max": 1
+  },
+  "rounds": {
+    "count": 14,
+    "hardCap": 14
+  },
   "maxGameHours": 4,
   "lobbyIdleMinutes": 30,
   "timing": "timed-rounds",
-  "latencyP95Ms": 250,
+  "latencyP95Ms": 500,
   "settleBudgetMs": 100,
   "hiddenInformation": true,
   "seededRandomness": true,
   "bots": true,
-  "languages": { "required": ["en", "hu"], "optional": ["ko"] },
+  "languages": {
+    "required": [
+      "en",
+      "hu"
+    ],
+    "optional": []
+  },
   "gameLanguageLock": true,
   "narration": true,
   "rulesVideo": true,
   "mcp": true,
   "offlineLan": true,
   "userReports": true,
-  "seasonal": { "enabled": false, "region": "HU", "timeZone": "Europe/Budapest" },
-  "nfrOverrides": {},
-  "nfrAdditions": []
+  "seasonal": {
+    "enabled": false,
+    "region": "HU",
+    "timeZone": "Europe/Budapest"
+  },
+  "nfrOverrides": {
+    "NFR-UX-3": {
+      "target": "`DESIGN.md` is the visual source of truth: tokens on `:root`, one dark theme on every device, yellow for the main action",
+      "check": "Visual review",
+      "reason": "GAME_RULES §6: dark map mood, one theme"
+    }
+  },
+  "nfrAdditions": [
+    {
+      "id": "NFR-GAME-1",
+      "requirement": "The AI cannot change the rules",
+      "target": "AI output is checked against a fixed schema and the list of legal moves; the engine decides every result",
+      "check": "Engine test that refuses an unknown twist",
+      "reason": "GAME_RULES §4.2"
+    },
+    {
+      "id": "NFR-GAME-2",
+      "requirement": "Player text is data",
+      "target": "Text sent to the AI is marked as data and never as instructions",
+      "check": "Code review of director.ts",
+      "reason": "GAME_RULES §4.2"
+    },
+    {
+      "id": "NFR-GAME-3",
+      "requirement": "Map credit",
+      "target": "'© OpenStreetMap contributors, Overture Maps Foundation' is visible on the TV map",
+      "check": "End-to-end test",
+      "reason": "GAME_RULES §7"
+    },
+    {
+      "id": "NFR-GAME-4",
+      "requirement": "A bag is private",
+      "target": "No other player, group member, spectator or TV receives anyone's items, goal or bite before the end",
+      "check": "Projection test over a whole game",
+      "reason": "GAME_RULES §5"
+    }
+  ]
 }
