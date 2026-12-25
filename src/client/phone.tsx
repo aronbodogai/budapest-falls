@@ -266,8 +266,9 @@ function EventScreen({ screen }: { screen: Screen }) {
 }
 
 function EntryCard({ entry, screen }: { entry: Entry; screen: Screen }) {
-  const { acts, encounters, outcomes, ui } = useText();
-  const { say } = screen;
+  const { acts, encounters, outcomes, ui, language } = useText();
+  // Everyone by name here, also yourself: "Anna is down", not "Me is down".
+  const say = speaker(language, screen.view.seats);
   const text = entry.encounter && encounters[entry.encounter];
   const title = text ? text.title : entry.act === 'move' ? say.placeOf(entry.hex) : entry.act === 'search' && entry.place !== undefined ? say.act({ type: 'search', place: entry.place }, entry.hex) : acts[entry.act as keyof typeof acts] ?? entry.act;
   const name = entry.act === 'craft' || entry.act === 'help' ? acts[entry.act === 'help' ? 'rescued' : 'craft'].replace(/[:{].*$/, '') : entry.act === 'attack' && entry.against ? say.act({ type: 'attack', target: entry.against.id }, entry.hex) : title;
